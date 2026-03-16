@@ -1,0 +1,130 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Art Cheats</title>
+
+    <!-- Attribution: Layout inspiration from W3Schools Flexbox + Box Model guides -->
+    <link rel="stylesheet" type="text/css" href="styles.css">
+</head>
+<body class="page-enter">
+
+<nav class="main-nav">
+    <a href="index.html">Home</a>
+    <a href="software.html">Software & Tools</a>
+    <a href="platform.html">Platforms</a>
+    <a href="portfolio.html">Portfolio</a>
+    <a href="community.html">Join the Community</a>
+</nav>
+
+<header>
+    <h1>Introduction to Digital Art</h1>
+    <!-- Absolute-positioned badge (demonstrates absolute positioning relative to the header) -->
+    <div class="header-badge">Tip: Resize the window to see responsive layout</div>
+</header>
+
+<main class="content">
+    <!-- About section: uses padding, border, and background to illustrate the box model -->
+    <div class="main-card fade-in about-section">
+        <h2>About This Site</h2>
+        <p>
+            This site is a digital art learning hub where you can discover tools,
+            compare platforms, and practice building a professional online presence.
+        </p>
+
+        <img src="https://cdn.mos.cms.futurecdn.net/V9mhxs7dovfyY8WXTCUQdJ-650-80.jpg.webp"
+             alt="Example of digital painting">
+
+        <p>
+            You can explore recommended software, learn where to share your work,
+            and use the customization tools to simulate a personal artist brand.
+            As you move through each page, focus on building a portfolio by:
+            choosing a style direction, showcasing your best projects, and writing
+            short process notes that explain your creative decisions.
+        </p>
+
+        <ul>
+            <li>Learn core web and design skills through responsive page examples.</li>
+            <li>Find artist platforms to publish work and connect with communities.</li>
+            <li>Build a portfolio strategy with consistent branding and project storytelling.</li>
+        </ul>
+    </div>
+
+    <!-- Services section uses a slightly different background to demonstrate box model variation -->
+    <div class="main-card fade-in services-section alt">
+        <h2>What You Learn Here</h2>
+        <ul>
+            <li>Structuring HTML with clear sections (About, Services, Contact).</li>
+            <li>Using flexbox to make sections stack and wrap responsively.</li>
+            <li>Applying padding, borders, and background colors to create distinct cards.</li>
+            <li>Positioning an element absolutely (see the badge in the header).</li>
+        </ul>
+
+        <a class="button" href="platform.html">See Platform Examples</a>
+    </div>
+
+    <div class="main-card fade-in js-module" id="js-variables-card">
+        <h2>Customization</h2>
+        <p id="greetingText">Welcome! Let's add dynamic content with JavaScript variables.</p>
+
+        <button id="changeGreetingBtn">Change Greeting</button>
+        <p id="customizationStatus">Customization is ready. Enter your preferences to personalize the full page.</p>
+        <hr>
+        
+        <p><strong>Interactive Demo:</strong> Type your name and choose a color to personalize this full page.</p>
+        <form id="interactiveForm">
+            <label for="inputName">Your Name</label>
+            <input id="inputName" name="inputName" type="text" placeholder="Type your name" required>
+
+            <label for="themeColor">Choose a Theme Color</label>
+            <input id="themeColor" type="color" value="#70b45f">
+
+            <label for="favoriteArt">Favorite Art Style</label>
+            <select id="favoriteArt">
+                <option value="Digital Art">Digital Art</option>
+                <option value="Pixel Art">Pixel Art</option>
+                <option value="Traditional Art">Traditional Art</option>
+                <option value="3D Sculpting">3D Sculpting</option>
+            </select>
+
+            <button type="button" id="updateButton">Update Preview</button>
+        </form>
+
+        <div class="live-preview">
+            <h3>Live Preview</h3>
+            <p id="previewMessage">Hello! Enter your name and color to personalize this preview.</p>
+            <p id="previewArt"></p>
+            <button type="button" id="toggleThemeBtn">Toggle Dark/Light Theme</button>
+        </div>
+    </div>
+
+    <!-- Contact section: a form demonstrating layout and box model styling -->
+    <div class="main-card fade-in contact-section">
+        <h2>Contact / Stay Connected</h2>
+        <p>Fill out the form below to practice using form layout and responsive styling.</p>
+
+        <form>
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" placeholder="Your name" required>
+
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" required>
+
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4" placeholder="Tell me about your favorite art style"></textarea>
+
+            <input type="submit" value="Send Message">
+        </form>
+    </div>
+</main>
+
+<footer>
+    <small>Designed with consistent layout, responsive flexbox, and modern CSS.</small>
+</footer>
+
+<!-- Attribution: JavaScript patterns adapted from MDN (DOM events + querySelector examples) https://developer.mozilla.org/ -->
+<script src="script.js"></script>
+
+</body>
+</html>

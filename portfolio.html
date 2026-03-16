@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artist Portfolio Builder</title>
+
+    <!-- Attribution: Layout inspiration from W3Schools Flexbox + Box Model guides -->
+    <link rel="stylesheet" type="text/css" href="styles.css">
+</head>
+<body class="page-enter">
+
+<nav class="main-nav">
+    <a href="index.html">Home</a>
+    <a href="software.html">Software & Tools</a>
+    <a href="platform.html">Platforms</a>
+    <a href="portfolio.html">Portfolio</a>
+    <a href="community.html">Join the Community</a>
+</nav>
+
+<header>
+    <h1>Build Your Portfolio</h1>
+    <div class="header-badge">Upload your artwork, add a title and description, and curate your gallery</div>
+</header>
+
+<main class="content portfolio-page">
+    <section class="main-card fade-in portfolio-form-card">
+        <h2>Add New Artwork</h2>
+        <p>Use this form to upload an image, add a project title, and describe your creative process.</p>
+
+        <form id="portfolioForm" class="portfolio-form">
+            <label for="artImage">Upload Art Image</label>
+            <input id="artImage" name="artImage" type="file" accept="image/*" required>
+
+            <label for="artTitle">Artwork Title</label>
+            <input id="artTitle" name="artTitle" type="text" placeholder="Ex: Neon City Concept" required>
+
+            <label for="artDescription">Artwork Description</label>
+            <textarea id="artDescription" name="artDescription" rows="4" placeholder="Describe your inspiration, tools used, and style choices..." required></textarea>
+
+            <button type="submit">Add to Gallery</button>
+        </form>
+    </section>
+
+    <section class="main-card fade-in portfolio-gallery-card">
+        <h2>Gallery Preview</h2>
+        <p>Your uploaded pieces appear here. Reload-safe portfolio entries are saved in your browser.</p>
+
+        <p id="portfolioEmptyState">No artworks yet. Add your first piece to start building your portfolio.</p>
+        <div id="artGallery" class="portfolio-gallery"></div>
+    </section>
+</main>
+
+<footer>
+    <small>Designed with consistent layout, responsive flexbox, and modern CSS.</small>
+</footer>
+
+<!-- Attribution: JavaScript patterns adapted from MDN (DOM events + FileReader examples) https://developer.mozilla.org/ -->
+<script src="script.js"></script>
+
+</body>
+</html>

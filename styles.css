@@ -1,0 +1,428 @@
+﻿/*
+  styles.css
+  - Ensures consistent typography, spacing, and colors across the site.
+  - Uses flexbox and responsive media queries for layout.
+  - Demonstrates the CSS box model with padding, borders, and margins.
+  - Implements absolute positioning for badge overlay.
+  - Attribution: Inspired by W3Schools (flexbox/box model) and MDN layout patterns.
+*/
+
+/* ===== Global box model reset ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #f4f6f9;
+  --bg-alt: #ffffff;
+  --text: #111111;
+  --muted: #2b2b2b;
+  --primary: #376b2a;
+  --primary-light: #70b45f;
+  --on-primary: #ffffff;
+  --heading-color: #111111;
+  --nav-hover-bg: rgba(255, 255, 255, 0.15);
+  --accent: #cce7c2;
+  --border: rgba(0, 0, 0, 0.08);
+  --card-bg: #ffffff;
+  --card-text: #111111;
+  --card-muted: #2b2b2b;
+  --deep-gray-bg: linear-gradient(180deg, #2a2a2a, #181818);
+  --radius: 12px;
+  --max-width: 960px;
+  --spacing: 1rem;
+  --shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+  --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+body.theme-dark {
+  --card-bg: #111111;
+  --card-text: #f5f5f5;
+  --card-muted: #e3e3e3;
+  --heading-color: #f5f5f5;
+  background: var(--deep-gray-bg);
+  color: #f5f5f5;
+}
+
+/* ===== Base page styling ===== */
+html,
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font);
+  font-size: 16px;
+  color: var(--text);
+  background: linear-gradient(180deg, var(--bg), #dfe8dc);
+  background-attachment: fixed;
+  line-height: 1.6;
+  text-align: center;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+/* Page transition: fade-out + slide left before navigation */
+body.fade-out,
+body.page-exit {
+  opacity: 0;
+  transform: translateX(-12px);
+}
+
+/* Page transition: slide in on arrival */
+body.page-enter {
+  opacity: 0;
+  transform: translateX(12px);
+}
+
+/* Ensure images never overflow their containers */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Fade-in animation for boxes and images */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Constrain images inside grid layouts (keeps them from getting too large) */
+.image-grid img {
+  max-width: 420px;
+  width: 100%;
+  height: auto;
+}
+
+/* Container for centering content with box model padding */
+.container {
+  width: min(var(--max-width), 90%);
+  margin: 0 auto;
+  padding: 0 var(--spacing);
+}
+
+/* ===== Navigation (flexbox, consistent spacing) ===== */
+nav.main-nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: var(--primary);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+nav.main-nav a {
+  color: var(--on-primary);
+  text-decoration: none;
+  padding: 0.5rem 0.75rem;
+  border-radius: 999px;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+  font-weight: 600;
+}
+
+nav.main-nav a:hover,
+nav.main-nav a:focus-visible {
+  background-color: var(--nav-hover-bg);
+  transform: translateY(-1px);
+  outline: none;
+}
+
+/* ===== Header (box model + absolute positioning example) ===== */
+header {
+  background: linear-gradient(90deg, var(--primary), var(--primary-light));
+  color: var(--on-primary);
+  padding: 5rem 1rem 3rem;
+  position: relative;
+  overflow: hidden;
+}
+
+header h1 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+/* Absolute-positioned badge overlay (advanced positioning) */
+.header-badge {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  font-size: 0.9rem;
+}
+
+/* ===== Main layout (flexbox + box model) ===== */
+main.content {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  justify-content: center;
+  padding: 3rem 0;
+}
+
+.main-card {
+  flex: 1 1 320px;
+  max-width: 520px;
+  background: var(--card-bg);
+  color: var(--card-text);
+  padding: 2rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  text-align: left;
+}
+
+/* Alternative card styling to show different box model values (background/border) */
+.main-card.alt {
+  background: var(--card-bg);
+  border-color: var(--border);
+}
+
+.image-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.main-card h2 {
+  margin-top: 0;
+  margin-bottom: 0.75rem;
+  color: var(--heading-color);
+}
+
+.js-module .variables-list {
+  margin: 0.5rem 0 1rem;
+  font-size: 0.95rem;
+  color: #2d3a28;
+  line-height: 1.45;
+}
+
+.js-module .live-preview {
+  margin-top: 0.85rem;
+  padding: 0.75rem;
+  border: 1px dashed rgba(0, 0, 0, 0.25);
+  border-radius: 10px;
+  background: var(--card-bg);
+  color: var(--card-text);
+}
+
+.js-module .live-preview h3 {
+  margin-top: 0;
+}
+
+.main-card p {
+  margin: 0 0 1rem;
+  color: var(--card-muted);
+}
+
+.main-card li,
+.main-card label,
+.main-card strong,
+.main-card small {
+  color: var(--card-text);
+}
+
+/* ===== Portfolio page ===== */
+.portfolio-page {
+  align-items: flex-start;
+}
+
+.portfolio-form-card,
+.portfolio-gallery-card {
+  flex: 1 1 420px;
+  max-width: 640px;
+}
+
+.portfolio-form input[type="file"] {
+  padding: 0.5rem;
+  border-radius: 0.75rem;
+}
+
+.portfolio-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.gallery-item {
+  border: 1px solid var(--border);
+  border-radius: 0.85rem;
+  overflow: hidden;
+  background: var(--card-bg);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.gallery-item-content {
+  padding: 0.85rem;
+}
+
+.gallery-item-content h3 {
+  margin: 0 0 0.4rem;
+  color: var(--heading-color);
+  font-size: 1rem;
+}
+
+.gallery-item-content p {
+  margin: 0 0 0.75rem;
+  color: var(--card-muted);
+}
+
+.delete-art-btn {
+  width: 100%;
+}
+
+.image-lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.88);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 2000;
+}
+
+.image-lightbox.active {
+  display: flex;
+}
+
+.image-lightbox img {
+  max-width: min(96vw, 1400px);
+  max-height: 92vh;
+  width: auto;
+  height: auto;
+  border-radius: 0.5rem;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+.gallery-item img {
+  cursor: zoom-in;
+}
+
+/* ===== Buttons + links ===== */
+button,
+input[type="submit"],
+a.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.2rem;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--on-primary);
+  cursor: pointer;
+  font-weight: 600;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+button:hover,
+input[type="submit"]:hover,
+a.button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+}
+
+button:active,
+input[type="submit"]:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+/* ===== Form elements ===== */
+form {
+  background: var(--card-bg);
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+form label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 0.75rem;
+  margin-bottom: 1rem;
+  color: var(--card-text);
+  background: var(--card-bg);
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+body.theme-dark input,
+body.theme-dark select,
+body.theme-dark textarea {
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 3px solid rgba(55, 107, 42, 0.35);
+}
+
+/* ===== Footer ===== */
+footer {
+  background: #2a2a2a;
+  color: #f1f1f1;
+  padding: 2rem 1rem;
+  text-align: center;
+}
+
+footer small {
+  display: block;
+  opacity: 0.8;
+}
+
+/* ===== Responsive breakpoints ===== */
+@media (max-width: 900px) {
+  main.content {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+@media (max-width: 600px) {
+  header {
+    padding: 4rem 0 2.5rem;
+  }
+
+  .header-badge {
+    top: auto;
+    bottom: 1rem;
+    right: 1rem;
+  }
+
+  nav.main-nav {
+    gap: 0.5rem;
+  }
+}

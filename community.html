@@ -1,0 +1,88 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join the Creative Community</title>
+
+    <!-- Attribution: Layout inspired by W3Schools flexbox and MDN box model guides -->
+    <link rel="stylesheet" type="text/css" href="styles.css">
+</head>
+<body class="page-enter">
+
+<nav class="main-nav">
+    <a href="index.html">Home</a>
+    <a href="software.html">Software & Tools</a>
+    <a href="platform.html">Platforms</a>
+    <a href="portfolio.html">Portfolio</a>
+    <a href="community.html">Join the Community</a>
+</nav>
+
+<header>
+    <h1>Join the Creative Community</h1>
+    <div class="header-badge">A quick way to start sharing your art and connecting with others</div>
+</header>
+
+<main class="content">
+    <section class="main-card fade-in">
+        <h2>Get Started</h2>
+        <p>Fill out the short form below to create your profile and connect with other creators.</p>
+
+        <form class="community-form" action="#" method="post">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" name="fullName" placeholder="Alex Artist" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="alex@example.com" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="platform">Preferred Platform</label>
+                    <select id="platform" name="platform" required>
+                        <option value="">Choose one...</option>
+                        <option value="artstation">ArtStation</option>
+                        <option value="deviantart">DeviantArt</option>
+                        <option value="instagram">Instagram</option>
+                        <option value="patreon">Patreon</option>
+                        <option value="etsy">Etsy</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="experience">Experience Level</label>
+                    <select id="experience" name="experience" required>
+                        <option value="">Choose one...</option>
+                        <option value="beginner">Beginner</option>
+                        <option value="intermediate">Intermediate</option>
+                        <option value="advanced">Advanced</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group full-width">
+                    <label for="bio">Tell us about your art</label>
+                    <textarea id="bio" name="bio" rows="4" placeholder="Share your favorite style, themes, or tools..." required></textarea>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <button type="submit">Join the Community</button>
+            </div>
+        </form>
+    </section>
+</main>
+
+<footer>
+    <small>Designed with consistent layout, responsive flexbox, and modern CSS.</small>
+</footer>
+
+<!-- Attribution: JavaScript patterns adapted from MDN (DOM events + querySelector examples) https://developer.mozilla.org/ -->
+<script src="script.js"></script>
+
+</body>
+</html>
